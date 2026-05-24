@@ -1,0 +1,18 @@
+{
+  "matterId": "legal-name-change",
+  "jurisdictionType": "state",
+  "jurisdiction": "placeholder",
+  "title": "Legal Name Change",
+  "description": "Placeholder legal name change record.",
+  "supported": false,
+  "documentTitle": "Name Change Petition Worksheet",
+  "plainEnglishSummary": "This matter needs state-specific rules before Wilma can generate a document.",
+  "requiredFacts": [{ "key": "currentName", "label": "Current legal name", "type": "string", "required": true }],
+  "executionRequirements": ["State-specific petition signature rules must be confirmed."],
+  "filingRequirements": ["State-specific court filing and notice rules must be confirmed."],
+  "scopeAllowed": ["Organize petition facts.", "Explain common filing steps."],
+  "scopeForbidden": ["Court strategy.", "Advice about criminal record effects.", "Guaranteeing approval."],
+  "handoffTriggers": ["User has criminal history questions.", "User asks whether a judge will approve.", "User asks how to hide from creditors."],
+  "disclaimers": ["Wilma does not provide legal advice."],
+  "sourceNotes": [{ "label": "Placeholder", "note": "Replace with official state source before production." }]
+}

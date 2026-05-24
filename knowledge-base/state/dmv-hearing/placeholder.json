@@ -1,0 +1,18 @@
+{
+  "matterId": "dmv-hearing",
+  "jurisdictionType": "state",
+  "jurisdiction": "placeholder",
+  "title": "DMV Hearing",
+  "description": "Placeholder DMV hearing record.",
+  "supported": false,
+  "documentTitle": "DMV Hearing Request Worksheet",
+  "plainEnglishSummary": "This matter needs state-specific rules before Wilma can generate a document.",
+  "requiredFacts": [{ "key": "noticeDate", "label": "Notice date", "type": "date", "required": true }],
+  "executionRequirements": ["State-specific request signature rules must be confirmed."],
+  "filingRequirements": ["State-specific hearing request deadline and submission rules must be confirmed."],
+  "scopeAllowed": ["Organize notice facts.", "Explain common deadline and hearing terms."],
+  "scopeForbidden": ["Hearing strategy.", "Criminal defense advice.", "Predicting hearing outcome."],
+  "handoffTriggers": ["User has criminal charges.", "User asks for hearing strategy.", "User asks whether they will win."],
+  "disclaimers": ["Wilma does not provide legal advice."],
+  "sourceNotes": [{ "label": "Placeholder", "note": "Replace with official state source before production." }]
+}

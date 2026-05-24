@@ -1,0 +1,47 @@
+{
+  "matterId": "advance-directive",
+  "jurisdictionType": "state",
+  "jurisdiction": "IL",
+  "title": "Illinois Advance Healthcare Directive",
+  "description": "Helps a user prepare an Illinois healthcare power of attorney / advance directive.",
+  "supported": true,
+  "documentTitle": "Illinois Statutory Short Form Power of Attorney for Health Care",
+  "plainEnglishSummary": "This document lets you name someone to make healthcare decisions for you if you cannot make them yourself.",
+  "requiredFacts": [
+    { "key": "principalName", "label": "Your full legal name", "type": "string", "required": true },
+    { "key": "agentName", "label": "Primary healthcare agent", "type": "string", "required": true },
+    { "key": "successorAgentName", "label": "Backup healthcare agent", "type": "string", "required": false }
+  ],
+  "executionRequirements": [
+    "User must sign the document.",
+    "Illinois generally requires one adult witness for the statutory healthcare power of attorney form.",
+    "Witness rules should be shown clearly before signing."
+  ],
+  "filingRequirements": [
+    "No court filing is typically required.",
+    "User should keep copies and share with healthcare agent and medical providers."
+  ],
+  "scopeAllowed": [
+    "Explain what the form is used for.",
+    "Collect user-provided facts.",
+    "Generate a draft form based on user inputs.",
+    "Explain signing and witness steps in plain English."
+  ],
+  "scopeForbidden": [
+    "Choosing who the user should name as agent.",
+    "Advising on end-of-life medical decisions.",
+    "Handling disputes between family members.",
+    "Interpreting complex estate planning consequences."
+  ],
+  "handoffTriggers": [
+    "User reports family conflict.",
+    "User asks who they should choose.",
+    "User mentions incapacity dispute.",
+    "User asks for tax, Medicaid, estate, or asset protection advice."
+  ],
+  "disclaimers": [
+    "Wilma can help prepare self-help documents but does not provide legal advice.",
+    "For complex family, medical, or estate planning issues, the user may need a licensed attorney."
+  ],
+  "sourceNotes": [{ "label": "Illinois statutory healthcare POA", "note": "Placeholder source note. Replace with official state source before production." }]
+}

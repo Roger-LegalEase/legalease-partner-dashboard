@@ -1,0 +1,18 @@
+{
+  "matterId": "advance-directive",
+  "jurisdictionType": "state",
+  "jurisdiction": "placeholder",
+  "title": "Advance Healthcare Directive",
+  "description": "Placeholder state-specific advance directive record.",
+  "supported": false,
+  "documentTitle": "Advance Healthcare Directive",
+  "plainEnglishSummary": "This matter needs state-specific rules before Wilma can generate a document.",
+  "requiredFacts": [{ "key": "principalName", "label": "Your full legal name", "type": "string", "required": true }],
+  "executionRequirements": ["State-specific signing rules must be confirmed."],
+  "filingRequirements": ["State-specific filing rules must be confirmed."],
+  "scopeAllowed": ["Organize information.", "Explain that state-specific rules are not yet supported."],
+  "scopeForbidden": ["Generate a state-specific legal document.", "Provide legal advice."],
+  "handoffTriggers": ["User asks for legal advice.", "User reports family conflict."],
+  "disclaimers": ["Wilma does not provide legal advice."],
+  "sourceNotes": [{ "label": "Placeholder", "note": "Replace with official state source before production." }]
+}

@@ -1,0 +1,24 @@
+{
+  "matterId": "fcra-dispute",
+  "jurisdictionType": "federal",
+  "jurisdiction": "federal",
+  "title": "Credit Report Dispute",
+  "description": "Helps a user prepare a consumer credit reporting dispute letter.",
+  "supported": true,
+  "documentTitle": "FCRA Credit Reporting Dispute Letter",
+  "plainEnglishSummary": "This letter asks a credit reporting company to investigate information the user believes is inaccurate.",
+  "requiredFacts": [
+    { "key": "consumerName", "label": "Your full legal name", "type": "string", "required": true },
+    { "key": "consumerAddress", "label": "Your mailing address", "type": "textarea", "required": true },
+    { "key": "bureauName", "label": "Credit reporting company", "type": "string", "required": true },
+    { "key": "disputedItem", "label": "Item you dispute", "type": "textarea", "required": true },
+    { "key": "reason", "label": "Why you believe it is inaccurate", "type": "textarea", "required": true }
+  ],
+  "executionRequirements": ["User should sign and date the letter.", "User should keep a copy and proof of mailing."],
+  "filingRequirements": ["Send to the credit reporting company.", "Include copies of supporting documents when available."],
+  "scopeAllowed": ["Explain what a dispute letter is used for.", "Collect user-provided facts.", "Generate a draft dispute letter.", "Explain mailing and recordkeeping steps."],
+  "scopeForbidden": ["Promising deletion of an item.", "Determining legal liability.", "Advising whether to sue.", "Negotiation or litigation strategy."],
+  "handoffTriggers": ["User asks whether to sue.", "User reports identity theft with active fraud risk.", "User asks for damages or settlement strategy."],
+  "disclaimers": ["Wilma can help prepare self-help documents but does not provide legal advice."],
+  "sourceNotes": [{ "label": "FCRA dispute process", "note": "Placeholder source note. Replace with official agency source before production." }]
+}

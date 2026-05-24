@@ -1,0 +1,18 @@
+{
+  "matterId": "simple-will",
+  "jurisdictionType": "state",
+  "jurisdiction": "placeholder",
+  "title": "Simple Will",
+  "description": "Placeholder simple will record.",
+  "supported": false,
+  "documentTitle": "Simple Will",
+  "plainEnglishSummary": "This matter needs state-specific rules before Wilma can generate a document.",
+  "requiredFacts": [{ "key": "testatorName", "label": "Your full legal name", "type": "string", "required": true }],
+  "executionRequirements": ["State-specific witness rules must be confirmed."],
+  "filingRequirements": ["State-specific filing or safekeeping rules must be confirmed."],
+  "scopeAllowed": ["Organize facts.", "Explain common will terms in plain English."],
+  "scopeForbidden": ["Estate planning strategy.", "Tax advice.", "Choosing beneficiaries."],
+  "handoffTriggers": ["User asks who should inherit.", "User asks about tax or Medicaid planning.", "User reports family conflict."],
+  "disclaimers": ["Wilma does not provide legal advice."],
+  "sourceNotes": [{ "label": "Placeholder", "note": "Replace with official state source before production." }]
+}

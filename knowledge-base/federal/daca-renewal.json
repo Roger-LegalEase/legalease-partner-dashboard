@@ -1,0 +1,21 @@
+{
+  "matterId": "daca-renewal",
+  "jurisdictionType": "federal",
+  "jurisdiction": "federal",
+  "title": "DACA Renewal Organizer",
+  "description": "Helps a user organize information for a DACA renewal workflow.",
+  "supported": false,
+  "documentTitle": "DACA Renewal Organizer",
+  "plainEnglishSummary": "This organizer helps collect information for a renewal workflow, but production use needs updated official source review.",
+  "requiredFacts": [
+    { "key": "applicantName", "label": "Applicant full legal name", "type": "string", "required": true },
+    { "key": "expirationDate", "label": "Current DACA expiration date", "type": "date", "required": true }
+  ],
+  "executionRequirements": ["Confirm all requirements against current official guidance before use."],
+  "filingRequirements": ["Follow current federal filing instructions."],
+  "scopeAllowed": ["Organize renewal facts.", "Explain that official guidance must be checked."],
+  "scopeForbidden": ["Immigration strategy.", "Risk advice.", "Eligibility determination."],
+  "handoffTriggers": ["User asks about immigration risk.", "User has criminal history concerns.", "User is in removal proceedings."],
+  "disclaimers": ["Wilma does not provide immigration legal advice."],
+  "sourceNotes": [{ "label": "DACA renewal", "note": "Placeholder only. Replace with official current source before production." }]
+}

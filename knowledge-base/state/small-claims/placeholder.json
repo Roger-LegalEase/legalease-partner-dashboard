@@ -1,0 +1,18 @@
+{
+  "matterId": "small-claims",
+  "jurisdictionType": "state",
+  "jurisdiction": "placeholder",
+  "title": "Small Claims",
+  "description": "Placeholder small claims record.",
+  "supported": false,
+  "documentTitle": "Small Claims Worksheet",
+  "plainEnglishSummary": "This matter needs state-specific rules before Wilma can generate a document.",
+  "requiredFacts": [{ "key": "claimSummary", "label": "What happened", "type": "textarea", "required": true }],
+  "executionRequirements": ["State-specific pleading signature rules must be confirmed."],
+  "filingRequirements": ["State-specific filing, service, fee, and venue rules must be confirmed."],
+  "scopeAllowed": ["Organize facts.", "Explain common court terms."],
+  "scopeForbidden": ["Court strategy.", "Whether to sue.", "How much to demand as legal advice."],
+  "handoffTriggers": ["User asks should I sue.", "User asks for court strategy.", "User asks how to negotiate."],
+  "disclaimers": ["Wilma does not provide legal advice."],
+  "sourceNotes": [{ "label": "Placeholder", "note": "Replace with official state source before production." }]
+}

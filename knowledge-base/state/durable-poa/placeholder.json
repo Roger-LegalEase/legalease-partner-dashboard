@@ -1,0 +1,18 @@
+{
+  "matterId": "durable-poa",
+  "jurisdictionType": "state",
+  "jurisdiction": "placeholder",
+  "title": "Durable Power of Attorney",
+  "description": "Placeholder durable POA record.",
+  "supported": false,
+  "documentTitle": "Durable Power of Attorney",
+  "plainEnglishSummary": "This matter needs state-specific rules before Wilma can generate a document.",
+  "requiredFacts": [{ "key": "principalName", "label": "Your full legal name", "type": "string", "required": true }],
+  "executionRequirements": ["State-specific signing rules must be confirmed."],
+  "filingRequirements": ["State-specific recording or sharing rules must be confirmed."],
+  "scopeAllowed": ["Organize information.", "Explain common form sections."],
+  "scopeForbidden": ["Choose an agent.", "Give estate, tax, Medicaid, or asset protection advice."],
+  "handoffTriggers": ["User asks who to choose.", "User asks about asset protection.", "User reports family conflict."],
+  "disclaimers": ["Wilma does not provide legal advice."],
+  "sourceNotes": [{ "label": "Placeholder", "note": "Replace with official state source before production." }]
+}

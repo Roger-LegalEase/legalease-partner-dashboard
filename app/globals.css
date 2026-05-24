@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #f6f1e8;
+}
+
+body {
+  margin: 0;
+  background: #f6f1e8;
+  color: #0b1220;
+}
+
+button,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(15, 139, 141, 0.22);
+}

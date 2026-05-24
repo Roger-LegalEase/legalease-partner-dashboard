@@ -1,0 +1,14 @@
+node_modules
+.next
+.env
+.env.local
+.env.*.local
+.DS_Store
+playwright-report
+test-results
+.vercel
+.npm-cache
+package 2.json
+package-lock 2.json
+ask-wilma 2.html
+ask-wilma-preview 2.mjs

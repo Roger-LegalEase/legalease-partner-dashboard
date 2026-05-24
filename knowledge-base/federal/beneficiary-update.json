@@ -1,0 +1,22 @@
+{
+  "matterId": "beneficiary-update",
+  "jurisdictionType": "federal",
+  "jurisdiction": "federal",
+  "title": "Beneficiary Update Worksheet",
+  "description": "Helps a user organize facts for beneficiary update forms.",
+  "supported": true,
+  "documentTitle": "Beneficiary Update Instruction Sheet",
+  "plainEnglishSummary": "This worksheet organizes account and beneficiary details before the user submits an institution's official form.",
+  "requiredFacts": [
+    { "key": "ownerName", "label": "Account owner full name", "type": "string", "required": true },
+    { "key": "institutionName", "label": "Institution name", "type": "string", "required": true },
+    { "key": "beneficiaryName", "label": "Beneficiary name", "type": "string", "required": true }
+  ],
+  "executionRequirements": ["User must follow the institution's official form and signature requirements."],
+  "filingRequirements": ["Submit to the bank, insurer, plan administrator, or account custodian.", "Keep confirmation after submission."],
+  "scopeAllowed": ["Organize account and beneficiary facts.", "Explain common form fields.", "Generate a worksheet."],
+  "scopeForbidden": ["Choosing beneficiaries for the user.", "Estate planning advice.", "Tax or asset protection advice."],
+  "handoffTriggers": ["User asks who to name.", "User asks about tax consequences.", "User reports family conflict."],
+  "disclaimers": ["Wilma can help organize information but does not provide legal, tax, or financial advice."],
+  "sourceNotes": [{ "label": "Institution-specific forms", "note": "Placeholder source note. Replace with official institution process before production." }]
+}

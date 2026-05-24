@@ -1,0 +1,23 @@
+{
+  "matterId": "foia-uscis",
+  "jurisdictionType": "federal",
+  "jurisdiction": "federal",
+  "title": "USCIS FOIA Request",
+  "description": "Helps a user prepare a request for USCIS immigration records.",
+  "supported": true,
+  "documentTitle": "USCIS FOIA Request",
+  "plainEnglishSummary": "This request asks USCIS for copies of records about the requester.",
+  "requiredFacts": [
+    { "key": "requesterName", "label": "Requester full legal name", "type": "string", "required": true },
+    { "key": "dateOfBirth", "label": "Date of birth", "type": "date", "required": true },
+    { "key": "alienNumber", "label": "A-number if known", "type": "string", "required": false },
+    { "key": "recordsRequested", "label": "Records requested", "type": "textarea", "required": true }
+  ],
+  "executionRequirements": ["User should review all identifying information before submitting.", "Signature or identity verification may be required by the agency process."],
+  "filingRequirements": ["Submit using the current USCIS FOIA process.", "Keep a copy of confirmation details."],
+  "scopeAllowed": ["Explain what FOIA is used for.", "Collect identifying information.", "Generate a request draft."],
+  "scopeForbidden": ["Advising on immigration status risk.", "Choosing immigration strategy.", "Predicting outcomes."],
+  "handoffTriggers": ["User mentions removal proceedings.", "User asks about status risk.", "User has criminal history concerns."],
+  "disclaimers": ["Wilma can help organize a records request but does not provide immigration legal advice."],
+  "sourceNotes": [{ "label": "USCIS FOIA", "note": "Placeholder source note. Replace with official USCIS source before production." }]
+}

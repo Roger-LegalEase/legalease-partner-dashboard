@@ -1,0 +1,18 @@
+{
+  "matterId": "small-estate-affidavit",
+  "jurisdictionType": "state",
+  "jurisdiction": "placeholder",
+  "title": "Small Estate Affidavit",
+  "description": "Placeholder small estate affidavit record.",
+  "supported": false,
+  "documentTitle": "Small Estate Affidavit",
+  "plainEnglishSummary": "This matter needs state-specific rules before Wilma can generate a document.",
+  "requiredFacts": [{ "key": "decedentName", "label": "Decedent full legal name", "type": "string", "required": true }],
+  "executionRequirements": ["State-specific notarization and signature rules must be confirmed."],
+  "filingRequirements": ["State-specific court or holder submission rules must be confirmed."],
+  "scopeAllowed": ["Organize estate facts.", "Explain common affidavit sections."],
+  "scopeForbidden": ["Probate strategy.", "Dispute resolution.", "Asset distribution advice."],
+  "handoffTriggers": ["User reports heir conflict.", "User asks who gets property.", "User mentions contested estate."],
+  "disclaimers": ["Wilma does not provide legal advice."],
+  "sourceNotes": [{ "label": "Placeholder", "note": "Replace with official state source before production." }]
+}

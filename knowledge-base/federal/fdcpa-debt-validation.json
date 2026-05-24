@@ -1,0 +1,23 @@
+{
+  "matterId": "fdcpa-debt-validation",
+  "jurisdictionType": "federal",
+  "jurisdiction": "federal",
+  "title": "Debt Validation Letter",
+  "description": "Helps a user prepare a request for debt validation from a debt collector.",
+  "supported": true,
+  "documentTitle": "FDCPA Debt Validation Letter",
+  "plainEnglishSummary": "This letter asks a debt collector to provide information about a debt they say the user owes.",
+  "requiredFacts": [
+    { "key": "consumerName", "label": "Your full legal name", "type": "string", "required": true },
+    { "key": "consumerAddress", "label": "Your mailing address", "type": "textarea", "required": true },
+    { "key": "collectorName", "label": "Debt collector name", "type": "string", "required": true },
+    { "key": "accountReference", "label": "Account or reference number", "type": "string", "required": false }
+  ],
+  "executionRequirements": ["User should sign and date the letter.", "User should keep proof of mailing."],
+  "filingRequirements": ["Send to the debt collector.", "Keep copies of the letter and any collector response."],
+  "scopeAllowed": ["Explain what validation means in plain English.", "Collect facts from the user.", "Generate a draft request letter."],
+  "scopeForbidden": ["Advising whether the debt is valid.", "Telling the user whether to pay.", "Negotiation or settlement strategy."],
+  "handoffTriggers": ["User asks whether to pay.", "User asks for settlement strategy.", "User has been sued or has a court date."],
+  "disclaimers": ["Wilma can help prepare self-help documents but does not provide legal advice."],
+  "sourceNotes": [{ "label": "FDCPA validation request", "note": "Placeholder source note. Replace with official agency source before production." }]
+}
