@@ -628,4 +628,39 @@ function SectionHeading({ id, title, description }: { id?: string; title: string
   return (
     <div>
       <h2 id={id} className="text-lg font-black text-navy">{title}</h2>
-      <p className="mt-1 text-sm leading-
+      <p className="mt-1 text-sm leading-6 text-grayWilma-600">{description}</p>
+    </div>
+  );
+}
+
+function MetricPill({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-md border border-grayWilma-200 bg-white px-2 py-1">
+      <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-grayWilma-400">{label}</p>
+      <p className="font-bold text-navy">{value}</p>
+    </div>
+  );
+}
+
+function Table({ children }: { children: React.ReactNode }) {
+  return <table className="min-w-full divide-y divide-grayWilma-200 text-left text-sm">{children}</table>;
+}
+
+function Th({ children }: { children: React.ReactNode }) {
+  return <th className="whitespace-nowrap bg-grayWilma-100/70 px-4 py-3 text-xs font-black uppercase tracking-[0.12em] text-grayWilma-600">{children}</th>;
+}
+
+function Td({ children, strong }: { children: React.ReactNode; strong?: boolean }) {
+  return (
+    <td className={cn("whitespace-nowrap border-t border-grayWilma-200 px-4 py-3 text-grayWilma-700", strong && "font-bold text-navy")}>
+      {children}
+    </td>
+  );
+}
+
+function formatMetric(value: number, format: KpiMetric["format"] = "number") {
+  if (format === "percent") {
+    return `${value}%`;
+  }
+  return value.toLocaleString();
+}

@@ -208,4 +208,21 @@ function sanitizeNarrative(narrative: WeeklyReportNarrative): WeeklyReportNarrat
   return {
     engagementLevel: fix(narrative.engagementLevel),
     executiveSummary: fix(narrative.executiveSummary),
-    biggestOpportuni
+    biggestOpportunity: fix(narrative.biggestOpportunity),
+    recommendedAction: fix(narrative.recommendedAction),
+    strongestStage: {
+      stage: fix(narrative.strongestStage.stage),
+      readout: fix(narrative.strongestStage.readout)
+    },
+    weakestStage: {
+      stage: fix(narrative.weakestStage.stage),
+      readout: fix(narrative.weakestStage.readout),
+      recommendedFix: fix(narrative.weakestStage.recommendedFix)
+    },
+    whatWorked: narrative.whatWorked.map(fix),
+    needsAttention: narrative.needsAttention.map(fix),
+    userSupportThemes: narrative.userSupportThemes.map(fix),
+    recommendedContentUpdate: fix(narrative.recommendedContentUpdate),
+    suggestedCampaignAdjustment: fix(narrative.suggestedCampaignAdjustment)
+  };
+}

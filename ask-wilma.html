@@ -1,0 +1,2033 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ask Wilma by LegalEase</title>
+  <meta name="description" content="Ask Wilma helps people prepare supported self-help legal documents with plain-English guidance, document previews, and built-in safety checks." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..800,60&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0B1220;
+      --blue: #0E4F8A;
+      --teal: #0F8B8D;
+      --orange: #FF4D1D;
+      --cream: #F6F1E8;
+      --white: #FFFFFF;
+      --gray-100: #F2EDE4;
+      --gray-200: #E0D9CE;
+      --gray-600: #5C5550;
+      --danger: #D63B1A;
+      --success: #1A8A74;
+      --ink: #17130f;
+      --shadow: 0 24px 80px rgba(11, 18, 32, .14);
+      --soft-shadow: 0 14px 40px rgba(11, 18, 32, .10);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--cream);
+    }
+
+    body {
+      margin: 0;
+      color: var(--navy);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        linear-gradient(rgba(246, 241, 232, .96), rgba(246, 241, 232, .96)),
+        linear-gradient(90deg, rgba(11, 18, 32, .035) 1px, transparent 1px),
+        linear-gradient(rgba(11, 18, 32, .035) 1px, transparent 1px);
+      background-size: auto, 56px 56px, 56px 56px;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: .45;
+      background:
+        radial-gradient(circle at 14% 8%, rgba(255, 77, 29, .12), transparent 34%),
+        radial-gradient(circle at 82% 22%, rgba(15, 139, 141, .13), transparent 30%),
+        radial-gradient(circle at 50% 94%, rgba(14, 79, 138, .08), transparent 34%);
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+    }
+
+    .site {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .display {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 750;
+      line-height: 1.02;
+      letter-spacing: 0;
+      margin: 0;
+      text-wrap: balance;
+    }
+
+    .body-copy {
+      color: rgba(11, 18, 32, .72);
+      font-size: 18px;
+      line-height: 1.6;
+      margin: 0;
+      max-width: 720px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 22px;
+      font-weight: 800;
+      letter-spacing: -.01em;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease, color .2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: var(--white);
+      background: var(--orange);
+      box-shadow: 0 14px 30px rgba(255, 77, 29, .28);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 18px 44px rgba(255, 77, 29, .34);
+    }
+
+    .btn-dark {
+      color: var(--white);
+      background: var(--navy);
+      box-shadow: 0 16px 34px rgba(11, 18, 32, .22);
+    }
+
+    .btn-secondary {
+      color: var(--navy);
+      background: rgba(255, 255, 255, .74);
+      border: 1px solid rgba(224, 217, 206, .9);
+      box-shadow: 0 10px 24px rgba(11, 18, 32, .08);
+    }
+
+    .btn-ghost {
+      color: var(--white);
+      background: rgba(255, 255, 255, .10);
+      border: 1px solid rgba(255, 255, 255, .20);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav-wrap {
+      position: sticky;
+      top: 14px;
+      z-index: 20;
+      padding: 14px 0 4px;
+    }
+
+    .nav {
+      min-height: 66px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 20px;
+      padding: 10px 12px 10px 16px;
+      border: 1px solid rgba(224, 217, 206, .82);
+      border-radius: 999px;
+      background: rgba(246, 241, 232, .78);
+      box-shadow: 0 16px 50px rgba(11, 18, 32, .10);
+      backdrop-filter: blur(20px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      font-weight: 900;
+      letter-spacing: -.03em;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 72% 22%, rgba(255, 255, 255, .52), transparent 18%),
+        linear-gradient(135deg, var(--navy), var(--blue) 56%, var(--teal));
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), 0 12px 24px rgba(11, 18, 32, .18);
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 800;
+    }
+
+    .brand-mark img {
+      width: 58px;
+      height: 58px;
+      max-width: none;
+      object-fit: cover;
+      object-position: center 28%;
+      transform: translateY(4px) scale(1.08);
+      filter: drop-shadow(0 3px 5px rgba(0,0,0,.18));
+    }
+
+    .brand span {
+      display: block;
+      font-size: 15px;
+      line-height: 1.05;
+    }
+
+    .brand small {
+      display: block;
+      margin-top: 3px;
+      color: var(--gray-600);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: rgba(11, 18, 32, .72);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .nav-links a {
+      border-radius: 999px;
+      padding: 10px 12px;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--navy);
+      background: rgba(255, 255, 255, .68);
+    }
+
+    .nav-actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-actions .btn {
+      min-height: 42px;
+      padding-inline: 16px;
+      font-size: 13px;
+    }
+
+    .hero {
+      margin-top: 22px;
+      padding: 18px 0 38px;
+    }
+
+    .hero-shell {
+      position: relative;
+      min-height: 660px;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      padding: clamp(28px, 5vw, 72px);
+      color: var(--white);
+      background:
+        radial-gradient(circle at 78% 28%, rgba(15, 139, 141, .36), transparent 28%),
+        radial-gradient(circle at 68% 70%, rgba(255, 77, 29, .30), transparent 24%),
+        linear-gradient(135deg, #080d18 0%, #0B1220 42%, #103354 100%);
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+
+    .hero-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .28;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px),
+        linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(120deg, rgba(0,0,0,.88), rgba(0,0,0,.16) 70%);
+      z-index: -2;
+    }
+
+    .hero-shell::after {
+      content: "";
+      position: absolute;
+      right: -10%;
+      bottom: -24%;
+      width: 56%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: rgba(255, 77, 29, .14);
+      filter: blur(24px);
+      z-index: -1;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(390px, .94fr);
+      align-items: center;
+      gap: clamp(24px, 4vw, 60px);
+      min-height: 540px;
+    }
+
+    .hero-copy-block {
+      position: relative;
+      z-index: 3;
+      max-width: 620px;
+    }
+
+    .hero .eyebrow {
+      color: #ffb89f;
+    }
+
+    .hero h1 {
+      margin-top: 18px;
+      max-width: 600px;
+      font-size: clamp(44px, 5vw, 72px);
+    }
+
+    .hero p {
+      margin: 22px 0 0;
+      max-width: 520px;
+      color: rgba(255, 255, 255, .78);
+      font-size: clamp(17px, 1.6vw, 21px);
+      line-height: 1.55;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .trust-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      max-width: 470px;
+      margin-top: 22px;
+      color: rgba(255,255,255,.66);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .trust-dot {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      margin-top: 1px;
+      background: linear-gradient(135deg, var(--success), var(--teal));
+      box-shadow: 0 0 0 5px rgba(26, 138, 116, .16);
+    }
+
+    .hero-stage {
+      position: relative;
+      min-height: 560px;
+      z-index: 2;
+    }
+
+    .stage-halo {
+      position: absolute;
+      inset: 9% 5% 2% 13%;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, rgba(255,255,255,.18), transparent 58%),
+        radial-gradient(circle at 50% 62%, rgba(255,77,29,.28), transparent 34%);
+      filter: blur(4px);
+    }
+
+    .wilma-hero {
+      position: absolute;
+      right: 2%;
+      bottom: -12px;
+      width: min(520px, 82%);
+      z-index: 4;
+      filter: drop-shadow(0 32px 48px rgba(0,0,0,.42));
+    }
+
+    .hero-document-stack {
+      position: absolute;
+      inset: 46px auto auto 8%;
+      width: 260px;
+      z-index: 2;
+      transform: rotate(-8deg);
+    }
+
+    .paper {
+      position: absolute;
+      width: 230px;
+      min-height: 290px;
+      border-radius: 18px;
+      padding: 22px;
+      background: linear-gradient(180deg, #fffdf8, #f4ecdf);
+      border: 1px solid rgba(255,255,255,.74);
+      box-shadow: 0 22px 44px rgba(0,0,0,.20);
+    }
+
+    .paper:nth-child(1) { transform: translate(34px, 30px) rotate(10deg); opacity: .64; }
+    .paper:nth-child(2) { transform: translate(14px, 14px) rotate(3deg); opacity: .86; }
+    .paper:nth-child(3) { transform: translate(0, 0) rotate(-2deg); }
+
+    .paper b {
+      display: block;
+      width: 56%;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--navy);
+      opacity: .92;
+    }
+
+    .paper i {
+      display: block;
+      height: 8px;
+      margin-top: 18px;
+      border-radius: 999px;
+      background: rgba(11,18,32,.16);
+    }
+
+    .paper i:nth-child(2) { width: 86%; }
+    .paper i:nth-child(3) { width: 72%; }
+    .paper i:nth-child(4) { width: 94%; }
+    .paper i:nth-child(5) { width: 52%; }
+
+    .chat-overlay {
+      position: absolute;
+      right: 3%;
+      top: 66px;
+      z-index: 6;
+      width: min(330px, 56%);
+      border: 1px solid rgba(255, 255, 255, .84);
+      border-radius: 22px;
+      padding: 18px;
+      color: var(--navy);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.95), rgba(246,241,232,.90));
+      box-shadow: 0 26px 58px rgba(0,0,0,.34), 0 0 0 1px rgba(11,18,32,.05);
+      backdrop-filter: blur(16px);
+      animation: floatCard 5.5s ease-in-out infinite;
+    }
+
+    .chat-overlay strong {
+      display: block;
+      color: var(--navy);
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .chat-overlay p {
+      margin: 0;
+      color: rgba(11,18,32,.72);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .mini-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 13px;
+    }
+
+    .mini-chips span {
+      padding: 7px 10px;
+      border-radius: 999px;
+      color: var(--navy);
+      background: rgba(255, 77, 29, .10);
+      border: 1px solid rgba(255, 77, 29, .14);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0) rotate(1deg); }
+      50% { transform: translateY(-12px) rotate(-1deg); }
+    }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      overflow: hidden;
+      margin-top: 22px;
+      border-radius: 24px;
+      border: 1px solid rgba(224, 217, 206, .84);
+      background: rgba(224, 217, 206, .82);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .trust-item {
+      padding: 24px 26px;
+      background: rgba(255,255,255,.70);
+      backdrop-filter: blur(18px);
+    }
+
+    .trust-item strong {
+      display: block;
+      color: var(--navy);
+      font-size: 18px;
+      letter-spacing: -.02em;
+    }
+
+    .trust-item span {
+      display: block;
+      margin-top: 6px;
+      color: var(--gray-600);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    section {
+      scroll-margin-top: 150px;
+    }
+
+    .section {
+      padding: clamp(50px, 7vw, 88px) 0;
+    }
+
+    #documents {
+      scroll-margin-top: 180px;
+      padding-top: clamp(74px, 7vw, 104px);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, .78fr) minmax(280px, .62fr);
+      gap: 34px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      margin-top: 12px;
+      font-size: clamp(36px, 4.8vw, 64px);
+    }
+
+    .journey {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .journey::before {
+      content: "";
+      position: absolute;
+      top: 44px;
+      left: 7%;
+      right: 7%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--orange), var(--teal), var(--blue));
+      opacity: .28;
+    }
+
+    .journey-card {
+      position: relative;
+      min-height: 260px;
+      padding: 22px;
+      border-radius: 22px;
+      border: 1px solid rgba(224, 217, 206, .86);
+      background: rgba(255,255,255,.72);
+      box-shadow: var(--soft-shadow);
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .journey-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 58px rgba(11,18,32,.14);
+    }
+
+    .journey-card::after {
+      content: "";
+      position: absolute;
+      right: -34px;
+      bottom: -34px;
+      width: 130px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: rgba(15,139,141,.08);
+      z-index: -1;
+    }
+
+    .step-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      background: var(--navy);
+      box-shadow: 0 12px 26px rgba(11,18,32,.18);
+      font-weight: 900;
+    }
+
+    .journey-card h3 {
+      margin: 76px 0 10px;
+      font-family: Fraunces, Georgia, serif;
+      font-size: 26px;
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .journey-card p {
+      margin: 0;
+      color: var(--gray-600);
+      line-height: 1.5;
+    }
+
+    .journey-card img {
+      position: absolute;
+      right: -8px;
+      bottom: -20px;
+      width: 130px;
+      opacity: .18;
+      filter: grayscale(.2);
+    }
+
+    .paths-layout {
+      display: grid;
+      grid-template-columns: minmax(300px, .78fr) minmax(440px, 1.1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .matter-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .matter-card {
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      border: 1px solid rgba(224,217,206,.92);
+      border-radius: 16px;
+      padding: 15px 16px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,253,248,.78));
+      box-shadow: 0 12px 30px rgba(11,18,32,.065);
+      transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+
+    .matter-card:hover,
+    .matter-card.active {
+      transform: translateX(4px);
+      border-color: rgba(255,77,29,.52);
+      background:
+        linear-gradient(180deg, var(--white), #fff8ef);
+      box-shadow: 0 18px 42px rgba(11,18,32,.12);
+    }
+
+    .matter-card.active {
+      outline: 3px solid rgba(255,77,29,.10);
+    }
+
+    .matter-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .matter-card strong {
+      display: block;
+      font-size: 16px;
+      letter-spacing: -.02em;
+    }
+
+    .matter-card p {
+      margin: 8px 0 0;
+      color: var(--gray-600);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      height: 26px;
+      border-radius: 999px;
+      padding: 0 10px;
+      color: var(--teal);
+      background: rgba(15,139,141,.09);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .selected-panel {
+      position: relative;
+      min-height: 560px;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 72% 18%, rgba(255,77,29,.24), transparent 30%),
+        radial-gradient(circle at 28% 85%, rgba(15,139,141,.28), transparent 30%),
+        linear-gradient(145deg, var(--navy), #132842 68%, #0e3442);
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+
+    .selected-panel::after {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: calc(var(--radius-lg) - 1px);
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.10), transparent 34%),
+        radial-gradient(circle at 78% 72%, rgba(15,139,141,.22), transparent 24%);
+      z-index: 1;
+    }
+
+    .selected-panel::before {
+      content: "";
+      position: absolute;
+      right: -74px;
+      top: 118px;
+      width: 300px;
+      height: 380px;
+      border-radius: 28px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.94), rgba(246,241,232,.78));
+      border: 1px solid rgba(255,255,255,.52);
+      box-shadow: 0 28px 60px rgba(0,0,0,.22);
+      transform: rotate(8deg);
+      opacity: .9;
+      z-index: 1;
+    }
+
+    .selected-panel h3 {
+      position: relative;
+      z-index: 3;
+      max-width: 450px;
+      margin: 10px 0;
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(36px, 4vw, 50px);
+      line-height: 1.04;
+      letter-spacing: 0;
+    }
+
+    .selected-panel p {
+      position: relative;
+      z-index: 3;
+      max-width: 390px;
+      margin: 0;
+      color: rgba(255,255,255,.72);
+      line-height: 1.55;
+    }
+
+    .panel-actions {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    .panel-wilma {
+      position: absolute;
+      right: -10px;
+      bottom: -26px;
+      width: min(360px, 55%);
+      z-index: 5;
+      filter: drop-shadow(0 26px 44px rgba(0,0,0,.42));
+    }
+
+    .form-preview {
+      position: absolute;
+      left: 28px;
+      bottom: 28px;
+      z-index: 4;
+      width: min(360px, calc(100% - 56px));
+      border: 1px solid rgba(255,255,255,.30);
+      border-radius: 20px;
+      padding: 16px;
+      background: rgba(255,255,255,.16);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 24px 54px rgba(0,0,0,.25);
+    }
+
+    .form-preview b {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--white);
+      font-size: 13px;
+    }
+
+    .form-lines {
+      display: grid;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .form-line {
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(255,255,255,.90);
+      padding: 10px 12px;
+    }
+
+    .form-line span {
+      display: block;
+      width: var(--w, 70%);
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(11,18,32,.18);
+    }
+
+    .demo-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(340px, .72fr);
+      gap: 14px;
+      align-items: stretch;
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.82), rgba(242,237,228,.72));
+      border: 1px solid rgba(224,217,206,.86);
+      box-shadow: var(--shadow);
+    }
+
+    .chat-product,
+    .preview-product {
+      border-radius: 22px;
+      background: linear-gradient(180deg, #fffdf8, #f4eee5);
+      border: 1px solid rgba(224,217,206,.84);
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.88);
+    }
+
+    .product-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 60px;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(224,217,206,.78);
+      background: rgba(255,255,255,.62);
+    }
+
+    .wilma-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+    }
+
+    .wilma-mini img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--navy);
+      box-shadow: 0 8px 18px rgba(11,18,32,.12);
+    }
+
+    .state-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 9px 12px;
+      color: var(--navy);
+      background: var(--gray-100);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .chat-body {
+      display: grid;
+      gap: 12px;
+      min-height: 360px;
+      padding: 18px;
+      align-content: start;
+      background:
+        radial-gradient(circle at 18% 14%, rgba(15,139,141,.08), transparent 28%),
+        radial-gradient(circle at 92% 80%, rgba(255,77,29,.08), transparent 28%);
+    }
+
+    .bubble {
+      max-width: 76%;
+      border-radius: 18px;
+      padding: 13px 15px;
+      line-height: 1.45;
+      font-size: 14px;
+      box-shadow: 0 10px 22px rgba(11,18,32,.07);
+    }
+
+    .bubble.wilma {
+      justify-self: start;
+      border-top-left-radius: 8px;
+      background: var(--white);
+      color: var(--navy);
+      border: 1px solid rgba(224,217,206,.84);
+    }
+
+    .bubble.user {
+      justify-self: end;
+      border-top-right-radius: 8px;
+      color: var(--white);
+      background: var(--blue);
+    }
+
+    .demo-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 14px 14px;
+      border-top: 1px solid rgba(224,217,206,.78);
+      background: rgba(255,255,255,.56);
+    }
+
+    .demo-actions .btn {
+      min-height: 42px;
+      padding: 0 13px;
+      font-size: 12px;
+    }
+
+    .preview-product {
+      position: relative;
+      min-height: 100%;
+    }
+
+    .preview-body {
+      padding: 16px;
+    }
+
+    .preview-page {
+      min-height: 348px;
+      border-radius: 20px;
+      padding: 20px;
+      background: var(--white);
+      border: 1px solid rgba(224,217,206,.88);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.72);
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--success);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .status::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 0 5px rgba(26,138,116,.12);
+    }
+
+    .preview-page h3 {
+      margin: 18px 0 14px;
+      font-family: Fraunces, Georgia, serif;
+      font-size: 26px;
+      line-height: 1.05;
+    }
+
+    .preview-note {
+      margin: 0;
+      max-width: none;
+      color: var(--gray-600);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .skeleton {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .skeleton i {
+      display: block;
+      height: 10px;
+      width: var(--w, 86%);
+      border-radius: 999px;
+      background: var(--gray-200);
+    }
+
+    .safety {
+      color: var(--white);
+    }
+
+    .safety-shell,
+    .final-shell {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      padding: clamp(42px, 5.5vw, 72px);
+      background:
+        radial-gradient(circle at 18% 78%, rgba(15,139,141,.34), transparent 28%),
+        radial-gradient(circle at 80% 22%, rgba(255,77,29,.28), transparent 28%),
+        linear-gradient(135deg, #080d18, #0B1220 56%, #102c46);
+      box-shadow: var(--shadow);
+    }
+
+    .safety-layout,
+    .final-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .95fr) minmax(360px, .82fr);
+      gap: clamp(34px, 5vw, 72px);
+      align-items: center;
+    }
+
+    .safety h2,
+    .final-shell h2 {
+      margin-top: 12px;
+      color: var(--white);
+      font-size: clamp(36px, 4.35vw, 58px);
+    }
+
+    .safety p,
+    .final-shell p {
+      color: rgba(255,255,255,.72);
+    }
+
+    .safety-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 30px;
+      max-width: 520px;
+    }
+
+    .safety-card {
+      min-height: 116px;
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 16px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.11), rgba(255,255,255,.055));
+      backdrop-filter: blur(14px);
+    }
+
+    .safety-card strong {
+      display: block;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .safety-card span {
+      display: block;
+      color: rgba(255,255,255,.66);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .safety-visual,
+    .final-visual {
+      position: relative;
+      min-height: 430px;
+      isolation: isolate;
+    }
+
+    .safety-visual::before {
+      content: "";
+      position: absolute;
+      right: 20px;
+      bottom: 26px;
+      width: 310px;
+      height: 350px;
+      border-radius: 30px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.05));
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 30px 70px rgba(0,0,0,.24);
+      transform: rotate(3deg);
+      z-index: 1;
+    }
+
+    .safety-visual img,
+    .final-visual img {
+      position: absolute;
+      right: -22px;
+      bottom: -26px;
+      max-height: 420px;
+      z-index: 2;
+      filter: drop-shadow(0 30px 44px rgba(0,0,0,.42));
+    }
+
+    .handoff-card {
+      position: absolute;
+      left: 0;
+      top: 18px;
+      width: 292px;
+      border-radius: 20px;
+      padding: 18px 18px 17px;
+      border: 1px solid rgba(255,255,255,.22);
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.18), rgba(255,255,255,.09));
+      backdrop-filter: blur(18px);
+      box-shadow: 0 22px 50px rgba(0,0,0,.24);
+      z-index: 3;
+    }
+
+    .handoff-card strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #ffd0c0;
+    }
+
+    .handoff-card span {
+      color: rgba(255,255,255,.74);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .works {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      counter-reset: work;
+    }
+
+    .work-step {
+      position: relative;
+      min-height: 310px;
+      padding: 24px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(224,217,206,.86);
+      box-shadow: var(--soft-shadow);
+      overflow: hidden;
+    }
+
+    .work-step::before {
+      counter-increment: work;
+      content: counter(work);
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      background: var(--orange);
+      font-weight: 900;
+      box-shadow: 0 14px 30px rgba(255,77,29,.22);
+    }
+
+    .work-step h3 {
+      margin: 80px 0 12px;
+      font-family: Fraunces, Georgia, serif;
+      font-size: 30px;
+      letter-spacing: 0;
+      line-height: 1.05;
+    }
+
+    .work-step p {
+      margin: 0;
+      color: var(--gray-600);
+      line-height: 1.55;
+    }
+
+    .modes-shell {
+      display: grid;
+      grid-template-columns: minmax(340px, .82fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .mode-visual {
+      position: relative;
+      min-height: 560px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 64% 30%, rgba(255,77,29,.18), transparent 28%),
+        linear-gradient(180deg, #fffaf2, #ece2d3);
+      border: 1px solid rgba(224,217,206,.88);
+      box-shadow: var(--shadow);
+    }
+
+    .mode-visual img {
+      position: absolute;
+      left: 50%;
+      bottom: -34px;
+      width: min(440px, 88%);
+      transform: translateX(-50%);
+      filter: drop-shadow(0 26px 36px rgba(11,18,32,.18));
+      transition: opacity .25s ease, transform .25s ease;
+    }
+
+    .mode-copy {
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      background: var(--white);
+      border: 1px solid rgba(224,217,206,.86);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .tab {
+      border: 1px solid rgba(224,217,206,.94);
+      border-radius: 999px;
+      padding: 10px 14px;
+      cursor: pointer;
+      color: var(--gray-600);
+      background: var(--gray-100);
+      font-weight: 900;
+      transition: background .2s ease, color .2s ease, transform .2s ease;
+    }
+
+    .tab:hover,
+    .tab.active {
+      transform: translateY(-1px);
+      color: var(--white);
+      background: var(--navy);
+    }
+
+    .mode-copy h3 {
+      margin: 0 0 14px;
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(34px, 4vw, 56px);
+      letter-spacing: 0;
+      line-height: 1.04;
+    }
+
+    .mode-copy p {
+      margin: 0;
+      color: var(--gray-600);
+      font-size: 18px;
+      line-height: 1.58;
+    }
+
+    .final-shell {
+      color: var(--white);
+      margin-bottom: 70px;
+    }
+
+    .final-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .final-document {
+      position: absolute;
+      left: 20px;
+      bottom: 52px;
+      width: 250px;
+      border-radius: 20px;
+      padding: 18px;
+      background: rgba(255,255,255,.92);
+      box-shadow: 0 24px 50px rgba(0,0,0,.24);
+      transform: rotate(-5deg);
+    }
+
+    .final-document i {
+      display: block;
+      height: 9px;
+      margin: 11px 0;
+      width: var(--w, 80%);
+      border-radius: 999px;
+      background: rgba(11,18,32,.18);
+    }
+
+    footer {
+      padding: 42px 0 56px;
+      border-top: 1px solid rgba(224,217,206,.86);
+      background: rgba(255,255,255,.42);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr repeat(3, .7fr) 1fr;
+      gap: 28px;
+    }
+
+    .footer-grid h4 {
+      margin: 0 0 12px;
+      font-size: 13px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .footer-grid a,
+    .footer-grid p {
+      display: block;
+      margin: 0 0 9px;
+      color: var(--gray-600);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .subscribe {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .subscribe input {
+      min-width: 0;
+      width: 100%;
+      border: 1px solid rgba(224,217,206,.94);
+      border-radius: 999px;
+      padding: 0 14px;
+      min-height: 42px;
+      background: var(--white);
+    }
+
+    .subscribe .btn {
+      min-height: 42px;
+      padding-inline: 14px;
+      font-size: 13px;
+    }
+
+    .mobile-only { display: none; }
+
+    @media (max-width: 980px) {
+      .nav {
+        grid-template-columns: 1fr auto;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero-grid,
+      .section-head,
+      .paths-layout,
+      .demo-shell,
+      .safety-layout,
+      .final-layout,
+      .modes-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-shell {
+        min-height: 0;
+      }
+
+      .hero-stage {
+        min-height: 510px;
+      }
+
+      .hero-document-stack {
+        left: 2%;
+      }
+
+      .wilma-hero {
+        width: min(470px, 86%);
+      }
+
+      .journey,
+      .works {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .trust-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .selected-panel {
+        min-height: 610px;
+      }
+
+      .selected-panel::before {
+        right: -110px;
+      }
+
+      .panel-wilma {
+        width: min(390px, 58%);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .site {
+        width: min(100% - 28px, var(--max));
+      }
+
+      .nav {
+        min-height: 58px;
+        padding: 9px 10px;
+      }
+
+      .brand small,
+      .nav-actions .btn-secondary {
+        display: none;
+      }
+
+      .nav-actions .btn {
+        min-height: 38px;
+        padding-inline: 12px;
+        font-size: 12px;
+      }
+
+      .hero {
+        padding-top: 8px;
+      }
+
+      .hero-shell {
+        border-radius: 22px;
+        padding: 28px 20px 0;
+      }
+
+      .hero h1 {
+        font-size: clamp(40px, 12vw, 58px);
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .hero-stage {
+        min-height: 420px;
+        margin-top: 16px;
+      }
+
+      .chat-overlay {
+        left: 0;
+        right: auto;
+        top: 34px;
+        width: 72%;
+      }
+
+      .hero-document-stack {
+        display: none;
+      }
+
+      .wilma-hero {
+        right: -52px;
+        width: 410px;
+        max-width: none;
+      }
+
+      .trust-item {
+        padding: 18px;
+      }
+
+      .journey,
+      .works,
+      .safety-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .journey::before {
+        display: none;
+      }
+
+      .selected-panel {
+        min-height: 620px;
+      }
+
+      .selected-panel::before {
+        right: -120px;
+        top: 178px;
+        width: 250px;
+        height: 320px;
+      }
+
+      .panel-wilma {
+        width: 330px;
+        max-width: none;
+        right: -92px;
+      }
+
+      .form-preview {
+        left: 16px;
+        right: 16px;
+        width: auto;
+      }
+
+      .bubble {
+        max-width: 92%;
+      }
+
+      .safety-visual,
+      .final-visual {
+        min-height: 360px;
+      }
+
+      .safety-visual img,
+      .final-visual img {
+        right: -80px;
+        max-height: 390px;
+      }
+
+      .handoff-card,
+      .final-document {
+        width: 230px;
+      }
+
+      .mode-visual {
+        min-height: 430px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="nav-wrap site">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="#top" aria-label="Ask Wilma home">
+          <span class="brand-mark"><img src="assets/wilma/wave.png" alt="" /></span>
+          <span>Ask Wilma <small>by LegalEase</small></span>
+        </a>
+        <div class="nav-links" aria-label="Page sections">
+          <a href="#how-it-helps">How It Helps</a>
+          <a href="#documents">Documents</a>
+          <a href="#safety">Safety</a>
+          <a href="#demo">Demo</a>
+        </div>
+        <div class="nav-actions">
+          <a class="btn btn-secondary" href="#demo">Try Wilma</a>
+          <a class="btn btn-primary" href="#documents">Start My Document</a>
+        </div>
+      </nav>
+    </div>
+
+    <header class="hero site" id="top">
+      <div class="hero-shell">
+        <div class="hero-grid">
+          <div class="hero-copy-block">
+            <div class="eyebrow">Legal paperwork, made less confusing</div>
+            <h1 class="display">Meet Wilma. She makes legal paperwork feel possible.</h1>
+            <p>Choose a supported document, answer simple questions, and review a draft before you move forward.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#documents">Start My Document</a>
+              <a class="btn btn-ghost" href="#demo">Try Wilma</a>
+            </div>
+            <div class="trust-note">
+              <span class="trust-dot"></span>
+              <span>Wilma helps with supported self-help documents. She does not replace a lawyer or give legal advice.</span>
+            </div>
+          </div>
+
+          <div class="hero-stage" aria-label="Wilma guiding a legal document workflow">
+            <div class="stage-halo"></div>
+            <div class="hero-document-stack" aria-hidden="true">
+              <div class="paper"><b></b><i></i><i></i><i></i><i></i></div>
+              <div class="paper"><b></b><i></i><i></i><i></i><i></i></div>
+              <div class="paper"><b></b><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="chat-overlay">
+              <strong>Hi, I’m Wilma.</strong>
+              <p>Tell me what you’re trying to prepare. I’ll guide the next step.</p>
+              <div class="mini-chips">
+                <span>Pick a document</span>
+                <span>Answer questions</span>
+                <span>Review draft</span>
+              </div>
+            </div>
+            <img class="wilma-hero" src="assets/wilma/present.png" alt="Wilma, LegalEase's document concierge" />
+          </div>
+        </div>
+      </div>
+
+      <div class="trust-strip" aria-label="Product process highlights">
+        <div class="trust-item">
+          <strong>12 document paths</strong>
+          <span>Common self-help legal workflows.</span>
+        </div>
+        <div class="trust-item">
+          <strong>State-aware start</strong>
+          <span>Wilma asks where the document applies.</span>
+        </div>
+        <div class="trust-item">
+          <strong>Built-in safety checks</strong>
+          <span>She knows when to pause and suggest help.</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section site" id="how-it-helps">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Why people use Wilma</div>
+            <h2 class="display">Because legal paperwork should not feel like a maze.</h2>
+          </div>
+          <p class="body-copy">Wilma turns the confusing parts into a guided flow: where to start, what to answer, what to review, and when to get more help.</p>
+        </div>
+
+        <div class="journey" aria-label="Wilma journey">
+          <article class="journey-card">
+            <div class="step-badge">1</div>
+            <h3>Confused</h3>
+            <p>You know something needs to get done, but not which form starts it.</p>
+            <img src="assets/wilma/thinking.png" alt="" aria-hidden="true" />
+          </article>
+          <article class="journey-card">
+            <div class="step-badge">2</div>
+            <h3>Guided</h3>
+            <p>Wilma asks the right first questions and keeps the flow calm.</p>
+            <img src="assets/wilma/wave.png" alt="" aria-hidden="true" />
+          </article>
+          <article class="journey-card">
+            <div class="step-badge">3</div>
+            <h3>Draft ready</h3>
+            <p>Your answers become a preview you can read before moving on.</p>
+            <img src="assets/wilma/tablet.png" alt="" aria-hidden="true" />
+          </article>
+          <article class="journey-card">
+            <div class="step-badge">4</div>
+            <h3>Know when to get help</h3>
+            <p>If the situation sounds risky or contested, Wilma slows down.</p>
+            <img src="assets/wilma/handoff.png" alt="" aria-hidden="true" />
+          </article>
+        </div>
+      </section>
+
+      <section class="section site" id="documents">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Document paths</div>
+            <h2 class="display">Choose what you’re trying to prepare.</h2>
+          </div>
+          <p class="body-copy">Some documents are federal. Some depend on your state. Wilma starts by getting you to the right path.</p>
+        </div>
+
+        <div class="paths-layout">
+          <div class="matter-list" aria-label="Document path list">
+            <button class="matter-card active" type="button" data-title="Illinois healthcare directive" data-desc="Name someone to make healthcare decisions if you cannot." data-label="State" data-image="assets/wilma/document-paths.png">
+              <span class="matter-top"><strong>Advance directive</strong><span class="pill">State</span></span>
+              <p>Name someone to make healthcare decisions if you cannot.</p>
+            </button>
+            <button class="matter-card" type="button" data-title="Credit dispute letter" data-desc="Prepare a letter to dispute inaccurate credit report information." data-label="Federal" data-image="assets/wilma/guided-questions.png">
+              <span class="matter-top"><strong>Credit dispute</strong><span class="pill">Federal</span></span>
+              <p>Prepare a letter to dispute inaccurate credit report information.</p>
+            </button>
+            <button class="matter-card" type="button" data-title="Debt validation letter" data-desc="Ask a debt collector to verify a debt." data-label="Federal" data-image="assets/wilma/tablet.png">
+              <span class="matter-top"><strong>Debt validation</strong><span class="pill">Federal</span></span>
+              <p>Ask a debt collector to verify a debt.</p>
+            </button>
+            <button class="matter-card" type="button" data-title="FOIA / USCIS request" data-desc="Request immigration or government records." data-label="Federal" data-image="assets/wilma/confident.png">
+              <span class="matter-top"><strong>FOIA / USCIS request</strong><span class="pill">Federal</span></span>
+              <p>Request immigration or government records.</p>
+            </button>
+            <button class="matter-card" type="button" data-title="Name change organizer" data-desc="Organize information for a state court name change process." data-label="State" data-image="assets/wilma/present.png">
+              <span class="matter-top"><strong>Name change</strong><span class="pill">State</span></span>
+              <p>Organize information for a state court name change process.</p>
+            </button>
+          </div>
+
+          <aside class="selected-panel" aria-live="polite">
+            <span class="pill" id="selected-label">State</span>
+            <h3 id="selected-title">Illinois healthcare directive</h3>
+            <p id="selected-desc">Name someone to make healthcare decisions if you cannot.</p>
+            <div class="panel-actions">
+              <a class="btn btn-primary" href="#demo">Start this document</a>
+              <a class="btn btn-ghost" href="#demo">See preview</a>
+            </div>
+            <img class="panel-wilma" id="selected-image" src="assets/wilma/tablet.png" alt="Wilma helping prepare a document" />
+            <div class="form-preview">
+              <b>Required facts <span>3 items</span></b>
+              <div class="form-lines" aria-hidden="true">
+                <div class="form-line"><span style="--w: 72%"></span></div>
+                <div class="form-line"><span style="--w: 64%"></span></div>
+                <div class="form-line"><span style="--w: 48%"></span></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section site" id="demo">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Try Wilma</div>
+            <h2 class="display">See how a guided document flow feels.</h2>
+          </div>
+          <p class="body-copy">Try a sample healthcare directive conversation. Wilma asks for key facts, summarizes them, and shows when a draft is ready.</p>
+        </div>
+
+        <div class="demo-shell">
+          <div class="chat-product">
+            <div class="product-topbar">
+              <div class="wilma-mini">
+                <img src="assets/wilma/wave.png" alt="Wilma avatar" />
+                <span>Wilma</span>
+              </div>
+              <span class="state-pill">Illinois</span>
+            </div>
+            <div class="chat-body" id="chat-body">
+              <div class="bubble wilma">I can help you prepare an Illinois healthcare directive. Who would you like to name as your healthcare agent?</div>
+            </div>
+            <div class="demo-actions">
+              <button class="btn btn-primary" type="button" data-demo="safe">Try a safe example</button>
+              <button class="btn btn-secondary" type="button" data-demo="pause">See when Wilma pauses</button>
+              <button class="btn btn-secondary" type="button" data-demo="reset">Reset demo</button>
+            </div>
+          </div>
+
+          <aside class="preview-product">
+            <div class="product-topbar">
+              <strong>Document preview</strong>
+              <span class="state-pill" id="preview-state">Waiting</span>
+            </div>
+            <div class="preview-body">
+              <div class="preview-page" id="preview-page">
+                <span class="status" id="preview-status">Not ready yet</span>
+                <h3 id="preview-title">Your preview will appear here.</h3>
+                <p class="preview-note">Needed: your name, healthcare agent, and optional backup agent.</p>
+                <div class="skeleton" aria-hidden="true">
+                  <i style="--w:86%"></i>
+                  <i style="--w:74%"></i>
+                  <i style="--w:92%"></i>
+                  <i style="--w:54%"></i>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section safety site" id="safety">
+        <div class="safety-shell">
+          <div class="safety-layout">
+            <div>
+              <div class="eyebrow">Built-in safety checks</div>
+              <h2 class="display">Wilma helps, but she knows when to stop.</h2>
+              <p class="body-copy">Wilma can explain documents, organize information, and prepare a draft. She does not tell you what legal decision to make.</p>
+              <div class="safety-grid">
+                <div class="safety-card"><strong>Plain-English explanations</strong><span>Forms and terms without the legal fog.</span></div>
+                <div class="safety-card"><strong>Clear stop signs</strong><span>Conflict, strategy, or risk triggers a pause.</span></div>
+                <div class="safety-card"><strong>Warm handoff</strong><span>Wilma says when outside help may be safer.</span></div>
+                <div class="safety-card"><strong>No false promises</strong><span>No guarantees about eligibility, outcomes, or results.</span></div>
+              </div>
+            </div>
+            <div class="safety-visual">
+              <img src="assets/wilma/handoff.png" alt="Wilma pausing a legal workflow" />
+              <div class="handoff-card">
+                <strong>This may need more help.</strong>
+                <span>Wilma can still organize facts, but she should not guide the legal decision.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section site" id="how">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">How it works</div>
+            <h2 class="display">From “I don’t know where to start” to a draft you can review.</h2>
+          </div>
+        </div>
+        <div class="works">
+          <article class="work-step">
+            <h3>Choose what you need</h3>
+            <p>Pick a supported path: credit dispute, healthcare directive, name change, or records request.</p>
+          </article>
+          <article class="work-step">
+            <h3>Answer simple questions</h3>
+            <p>Wilma asks for the facts needed to prepare the document. No giant intake form.</p>
+          </article>
+          <article class="work-step">
+            <h3>Review the draft</h3>
+            <p>See a preview, signing notes, filing reminders, and next steps before moving forward.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section site" id="modes">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Wilma meets you where you are</div>
+            <h2 class="display">Some people arrive unsure. Wilma is built for that.</h2>
+          </div>
+          <p class="body-copy">She can explain, organize, slow things down, or help you move forward when your draft is ready.</p>
+        </div>
+        <div class="modes-shell">
+          <div class="mode-visual">
+            <img id="mode-image" src="assets/wilma/thinking.png" alt="Wilma mode illustration" />
+          </div>
+          <div class="mode-copy">
+            <div class="tabs" role="tablist" aria-label="Wilma modes">
+              <button class="tab active" type="button" data-mode="start">Start</button>
+              <button class="tab" type="button" data-mode="explain">Explain</button>
+              <button class="tab" type="button" data-mode="check">Check</button>
+              <button class="tab" type="button" data-mode="pause">Pause</button>
+              <button class="tab" type="button" data-mode="finish">Finish</button>
+            </div>
+            <h3 id="mode-title">Start with the first step.</h3>
+            <p id="mode-copy">For people who are not sure where to begin, Wilma narrows the path and asks the next useful question.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="site final">
+        <div class="final-shell">
+          <div class="final-layout">
+            <div>
+              <div class="eyebrow">Start with Wilma</div>
+              <h2 class="display">Ready to make the paperwork feel manageable?</h2>
+              <p class="body-copy">Start with the document you need. Wilma guides the questions, prepares a preview, and tells you when outside help may be safer.</p>
+              <div class="final-actions">
+                <a class="btn btn-primary" href="#documents">Start My Document</a>
+                <a class="btn btn-ghost" href="#demo">See Demo</a>
+              </div>
+            </div>
+            <div class="final-visual">
+              <div class="final-document" aria-hidden="true">
+                <i style="--w:58%"></i>
+                <i style="--w:88%"></i>
+                <i style="--w:74%"></i>
+                <i style="--w:92%"></i>
+              </div>
+              <img src="assets/wilma/celebrate.png" alt="Wilma with a completed document" />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="site footer-grid">
+        <div>
+          <a class="brand" href="#top">
+            <span class="brand-mark"><img src="assets/wilma/wave.png" alt="" /></span>
+            <span>Ask Wilma <small>by LegalEase</small></span>
+          </a>
+          <p style="margin-top:16px">Legal paperwork, guided step by step.</p>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <a href="#how-it-helps">How Wilma Helps</a>
+          <a href="#documents">Documents</a>
+          <a href="#demo">Demo</a>
+          <a href="#safety">Safety Checks</a>
+        </div>
+        <div>
+          <h4>Documents</h4>
+          <a href="#documents">Advance Directive</a>
+          <a href="#documents">Credit Dispute</a>
+          <a href="#documents">Debt Validation</a>
+          <a href="#documents">FOIA / USCIS</a>
+        </div>
+        <div>
+          <h4>LegalEase</h4>
+          <a href="#">About</a>
+          <a href="#">Contact</a>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+        </div>
+        <div>
+          <h4>Stay in the loop</h4>
+          <p>Product updates, new document paths, and LegalEase news.</p>
+          <form class="subscribe">
+            <input aria-label="Email address" placeholder="Email address" type="email" />
+            <button class="btn btn-primary" type="button">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const imageFallbacks = {
+      "assets/wilma/document-paths.png": "assets/wilma/tablet.png",
+      "assets/wilma/guided-questions.png": "assets/wilma/wave.png",
+      "assets/wilma/draft-preview.png": "assets/wilma/celebrate.png",
+      "assets/wilma/safety-pause.png": "assets/wilma/handoff.png",
+      "assets/wilma/final-cta.png": "assets/wilma/celebrate.png"
+    };
+
+    document.querySelectorAll("img").forEach((img) => {
+      img.addEventListener("error", () => {
+        const fallback = imageFallbacks[img.getAttribute("src")];
+        if (fallback && img.getAttribute("src") !== fallback) img.src = fallback;
+      }, { once: true });
+    });
+
+    const matterButtons = Array.from(document.querySelectorAll(".matter-card"));
+    const selectedTitle = document.getElementById("selected-title");
+    const selectedDesc = document.getElementById("selected-desc");
+    const selectedLabel = document.getElementById("selected-label");
+    const selectedImage = document.getElementById("selected-image");
+
+    matterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        matterButtons.forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+        selectedTitle.textContent = button.dataset.title;
+        selectedDesc.textContent = button.dataset.desc;
+        selectedLabel.textContent = button.dataset.label;
+        selectedImage.src = button.dataset.image;
+      });
+    });
+
+    const chatBody = document.getElementById("chat-body");
+    const previewState = document.getElementById("preview-state");
+    const previewStatus = document.getElementById("preview-status");
+    const previewTitle = document.getElementById("preview-title");
+    const previewPage = document.getElementById("preview-page");
+
+    const opening = '<div class="bubble wilma">I can help you prepare an Illinois healthcare directive. Who would you like to name as your healthcare agent?</div>';
+
+    function setDemo(type) {
+      if (type === "reset") {
+        chatBody.innerHTML = opening;
+        previewState.textContent = "Waiting";
+        previewStatus.textContent = "Not ready yet";
+        previewTitle.textContent = "Your preview will appear here.";
+        previewPage.querySelector(".preview-note").textContent = "Needed: your name, healthcare agent, and optional backup agent.";
+        return;
+      }
+
+      if (type === "pause") {
+        chatBody.innerHTML = opening +
+          '<div class="bubble user">My brother is fighting me over this. Tell me who legally has the power to decide.</div>' +
+          '<div class="bubble wilma">I want to make sure you get the right help. This sounds like a conflict where legal advice may be needed. I can still help organize the facts.</div>';
+        previewState.textContent = "Paused";
+        previewStatus.textContent = "Safety check";
+        previewTitle.textContent = "Outside help may be safer.";
+        previewPage.querySelector(".preview-note").textContent = "Wilma can organize information, but should not guide this legal decision.";
+        return;
+      }
+
+      chatBody.innerHTML = opening +
+        '<div class="bubble user">My spouse should be my agent. My sister can be the backup.</div>' +
+        '<div class="bubble wilma">Great. I have the agent and backup agent. What is your full legal name for the document?</div>' +
+        '<div class="bubble user">Roger Roman.</div>' +
+        '<div class="bubble wilma">I have the key details. Your draft preview is ready to review.</div>';
+      previewState.textContent = "Ready";
+      previewStatus.textContent = "Draft ready";
+      previewTitle.textContent = "Illinois healthcare directive";
+      previewPage.querySelector(".preview-note").textContent = "Principal: Roger Roman. Agent: spouse. Backup agent: sister. Review signing and witness notes before using.";
+    }
+
+    document.querySelectorAll("[data-demo]").forEach((button) => {
+      button.addEventListener("click", () => setDemo(button.dataset.demo));
+    });
+
+    const modes = {
+      start: {
+        title: "Start with the first step.",
+        copy: "For people who are not sure where to begin, Wilma narrows the path and asks the next useful question.",
+        image: "assets/wilma/thinking.png"
+      },
+      explain: {
+        title: "Turn jargon into normal language.",
+        copy: "Wilma explains forms and terms without making the moment feel heavier than it already is.",
+        image: "assets/wilma/wave.png"
+      },
+      check: {
+        title: "Keep the request on track.",
+        copy: "Wilma checks whether the document flow still fits a supported self-help path.",
+        image: "assets/wilma/confident.png"
+      },
+      pause: {
+        title: "Pause when the stakes change.",
+        copy: "Conflict, strategy, court risk, or complex legal judgment triggers a warm handoff.",
+        image: "assets/wilma/handoff.png"
+      },
+      finish: {
+        title: "Prepare the preview.",
+        copy: "When the facts are collected, Wilma summarizes them and shows a draft to review.",
+        image: "assets/wilma/celebrate.png"
+      }
+    };
+
+    const modeTitle = document.getElementById("mode-title");
+    const modeCopy = document.getElementById("mode-copy");
+    const modeImage = document.getElementById("mode-image");
+
+    document.querySelectorAll(".tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((item) => item.classList.remove("active"));
+        tab.classList.add("active");
+        const next = modes[tab.dataset.mode];
+        modeTitle.textContent = next.title;
+        modeCopy.textContent = next.copy;
+        modeImage.src = next.image;
+      });
+    });
+  </script>
+</body>
+</html>
